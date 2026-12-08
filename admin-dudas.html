@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO Admin - Dudas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="cargarAdminDudas()">
+
+    <header class="header">
+        <a href="admin.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™ Admin</h2>
+        </a>
+        <nav class="nav-menu">
+            <a href="admin.html" class="nav-link">Gestión de Reportes</a>
+            <a href="admin-dudas.html" class="nav-link active">Atención a Dudas</a>
+            <a href="admin-cuentas.html" class="nav-link">Cuentas Registradas</a>
+        </nav>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+
+    <div class="layout-container">
+        <main class="main-container">
+            <section class="form-section" style="border-color: #E07A5F;">
+                <h2>💬 Atención a Dudas y Mensajes de Vecinos</h2>
+                <p style="color: #555; font-size: 0.95rem;">Responde las consultas enviadas por los vecinos para que aparezcan en su chat:</p>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Vecino y Correo</th>
+                            <th>Motivo</th>
+                            <th>Duda / Mensaje</th>
+                            <th>Estado / Respuesta</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaDudasAdmin">
+                        <!-- Se llena automáticamente -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Panel Administrativo</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

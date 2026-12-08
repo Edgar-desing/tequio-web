@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO - Inicio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="inicio.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™</h2>
+        </a>
+        <nav class="nav-menu">
+            <a href="inicio.html" class="nav-link active">Inicio</a>
+            <a href="reportar.html" class="nav-link">Reportar</a>
+            <a href="proyectos.html" class="nav-link">Proyectos</a>
+            <a href="cooperacion.html" class="nav-link">Cooperación Vecinal</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+        </nav>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+
+    <div class="layout-container">
+        <main class="main-container">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1>Mejorando Nuestra Comunidad Juntos</h1>
+                    <p>Bienvenido a tu espacio vecinal para reportar problemas, impulsar iniciativas y cooperar en equipo.</p>
+                </div>
+            </section>
+
+            <section class="features-container">
+                <div class="feature-box">
+                    <div class="feature-icon">📢</div>
+                    <h3>Reporta Problemas</h3>
+                    <p>Informa sobre fallas eléctricas, coladeras abiertas o animales que requieran ayuda.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Proyectos Activos</h3>
+                    <p>Participa en faenas de parque limpio, seguridad vecinal y recolección de basura.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💰</div>
+                    <h3>Cooperación Vecinal</h3>
+                    <p>Ofrece tu trabajo para resolver reportes o coopera para bonificar a un vecino.</p>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar-aside">
+            <div class="aside-card">
+                <h3 class="aside-title">⏰ Horarios de Atención</h3>
+                <p class="aside-desc">Módulo comunitario y atención telefónica:</p>
+                <ul class="schedule-list">
+                    <li><span class="day">Lunes a Viernes:</span><span class="time">8:00 AM - 6:00 PM</span></li>
+                    <li><span class="day">Sábados:</span><span class="time">9:00 AM - 2:00 PM</span></li>
+                    <li><span class="day">Domingos:</span><span class="time status-closed">Cerrado</span></li>
+                </ul>
+                <div class="aside-contact-box">
+                    <h4>📞 Contacto Directo</h4>
+                    <p class="contact-item">📍 Av. Principal #123</p>
+                    <p class="contact-item">✉️ contacto@tequio.org</p>
+                    <span class="contact-phone">📲 Tel: 55-1234-5678</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Derechos Reservados</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO - Proyectos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="inicio.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™</h2>
+        </a>
+        <nav class="nav-menu">
+            <a href="inicio.html" class="nav-link">Inicio</a>
+            <a href="reportar.html" class="nav-link">Reportar</a>
+            <a href="proyectos.html" class="nav-link active">Proyectos</a>
+            <a href="cooperacion.html" class="nav-link">Cooperación Vecinal</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+        </nav>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+
+    <div class="layout-container">
+        <main class="main-container">
+            <section class="cards-section">
+                <h2>Iniciativas en Marcha</h2>
+                
+                <div class="cards-container">
+                    <article class="card card-cyan">
+                        <img src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=600&q=80" alt="Parque Limpio" class="card-img-header">
+                        <div class="card-body">
+                            <span class="card-badge badge-green">Activo</span>
+                            <h3>Parque Limpio</h3>
+                            <p>Jornadas de limpieza, siembra de árboles y mantenimiento de áreas verdes del vecindario para el disfrute de todas las familias.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button type="button" class="btn btn-green btn-block" onclick="abrirModal('modalParque')">Más detalles</button>
+                        </div>
+                    </article>
+
+                    <article class="card card-orange">
+                        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80" alt="Seguridad Vecinal" class="card-img-header">
+                        <div class="card-body">
+                            <span class="card-badge badge-orange">En Progreso</span>
+                            <h3>Seguridad Vecinal</h3>
+                            <p>Red comunitaria de apoyo y gestión de luminarias LED, cámaras de vigilancia e iluminación estratégica en calles vulnerables.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button type="button" class="btn btn-orange btn-block" onclick="abrirModal('modalSeguridad')">Más detalles</button>
+                        </div>
+                    </article>
+
+                    <article class="card card-yellow">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=600&q=80" alt="Reciclaje Comunitario" class="card-img-header">
+                        <div class="card-body">
+                            <span class="card-badge badge-yellow">Convocatoria</span>
+                            <h3>Reciclaje Comunitario</h3>
+                            <p>Centros de acopio para PET, vidrio y cartón, junto con talleres informativos para la adecuada separación de basura en los hogares.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button type="button" class="btn btn-yellow btn-block" onclick="abrirModal('modalReciclaje')">Más detalles</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <aside class="sidebar-aside">
+            <div class="aside-card">
+                <h3 class="aside-title">⏰ Horarios de Atención</h3>
+                <p class="aside-desc">Módulo comunitario y atención telefónica:</p>
+                <ul class="schedule-list">
+                    <li><span class="day">Lunes a Viernes:</span><span class="time">8:00 AM - 6:00 PM</span></li>
+                    <li><span class="day">Sábados:</span><span class="time">9:00 AM - 2:00 PM</span></li>
+                    <li><span class="day">Domingos:</span><span class="time status-closed">Cerrado</span></li>
+                </ul>
+                <div class="aside-contact-box">
+                    <h4>📞 Contacto Directo</h4>
+                    <p class="contact-item">📍 Av. Principal #123</p>
+                    <p class="contact-item">✉️ contacto@tequio.org</p>
+                    <span class="contact-phone">📲 Tel: 55-1234-5678</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Derechos Reservados</p>
+    </footer>
+
+    <!-- Modales de Proyectos -->
+    <div id="modalParque" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal('modalParque')">&times;</span>
+            <img class="detail-img" src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=600&q=80" alt="Parque Limpio">
+            <h3>Parque Limpio</h3>
+            <p style="font-size: 0.9rem; color: #555; margin-top: 8px;">Transformamos las áreas verdes en espacios limpios y seguros.</p>
+            <ul class="detail-steps">
+                <li>Faenas comunitarias los domingos por la mañana.</li>
+                <li>Instalación de botes de basura clasificada.</li>
+                <li>Reparación de bancas y juegos infantiles.</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" onclick="cerrarModal('modalParque')">Entendido</button>
+        </div>
+    </div>
+
+    <div id="modalSeguridad" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal('modalSeguridad')">&times;</span>
+            <img class="detail-img" src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80" alt="Seguridad Vecinal">
+            <h3>Seguridad Vecinal</h3>
+            <p style="font-size: 0.9rem; color: #555; margin-top: 8px;">Estrategia vecinal para mantener nuestras calles iluminadas.</p>
+            <ul class="detail-steps">
+                <li>Grupos de comunicación rápida por cuadra.</li>
+                <li>Gestión de nuevas luminarias LED.</li>
+                <li>Colocación de alarmas comunitarias.</li>
+            </ul>
+            <button type="button" class="btn btn-orange btn-block" onclick="cerrarModal('modalSeguridad')">Entendido</button>
+        </div>
+    </div>
+
+    <div id="modalReciclaje" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal('modalReciclaje')">&times;</span>
+            <img class="detail-img" src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=600&q=80" alt="Reciclaje">
+            <h3>Reciclaje Comunitario</h3>
+            <p style="font-size: 0.9rem; color: #555; margin-top: 8px;">Programa de separación de residuos para cuidar el entorno.</p>
+            <ul class="detail-steps">
+                <li>Centro de acopio para PET, cartón y vidrio.</li>
+                <li>Talleres vecinales de separación de basura.</li>
+                <li>Fondos recaudados destinados a mejoras del parque.</li>
+            </ul>
+            <button type="button" class="btn btn-yellow btn-block" onclick="cerrarModal('modalReciclaje')">Entendido</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO - Cooperación Vecinal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="cargarCooperacion()">
+
+    <header class="header">
+        <a href="inicio.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™</h2>
+        </a>
+        <nav class="nav-menu">
+            <a href="inicio.html" class="nav-link">Inicio</a>
+            <a href="reportar.html" class="nav-link">Reportar</a>
+            <a href="proyectos.html" class="nav-link">Proyectos</a>
+            <a href="cooperacion.html" class="nav-link active">Cooperación Vecinal</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+        </nav>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+
+    <div class="layout-container">
+        <main class="main-container">
+            <section class="cards-section">
+                <h2>🤝 Trabajos Vecinales Activos (Coopera o Solicita)</h2>
+                <p style="color: #555; font-size: 0.95rem;">Cuando un vecino solicita realizar el trabajo, se activa la opción para que la comunidad coopere libremente con su bonificación.</p>
+                
+                <div id="listaTrabajos" class="cards-container">
+                    <!-- Se carga automáticamente con los reportes vecinales -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Derechos Reservados</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO Admin - Cuentas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="cargarAdminCuentas()">
+
+    <header class="header">
+        <a href="admin.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™ Admin</h2>
+        </a>
+        <nav class="nav-menu">
+            <a href="admin.html" class="nav-link">Gestión de Reportes</a>
+            <a href="admin-dudas.html" class="nav-link">Atención a Dudas</a>
+            <a href="admin-cuentas.html" class="nav-link active">Cuentas Registradas</a>
+        </nav>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+
+    <div class="layout-container">
+        <main class="main-container">
+            <section class="form-section" style="border-color: #00BCD4;">
+                <h2>👥 Cuentas Registradas en la Plataforma</h2>
+                <p style="color: #555; font-size: 0.95rem;">Lista de todos los usuarios registrados en el portal comunitario:</p>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo Electrónico</th>
+                            <th>Tipo de Perfil</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCuentasAdmin">
+                        <!-- Se llena automáticamente -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Panel Administrativo</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

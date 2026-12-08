@@ -1,0 +1,48 @@
+{
+  "cuentas": [
+    {
+      "nombre": "Administrador General",
+      "correo": "admin@tequio.org",
+      "clave": "admin123",
+      "rol": "admin"
+    },
+    {
+      "nombre": "Carlos López",
+      "correo": "carlos@gmail.com",
+      "clave": "123",
+      "rol": "vecino"
+    }
+  ],
+  "reportes": [
+    {
+      "id": 101,
+      "vecino": "Carlos López",
+      "categoria": "Fallas eléctricas",
+      "descripcion": "Luminaria apagada en esquina",
+      "ubicacion": "Calle Norte #12",
+      "estado": "Por hacer",
+      "trabajador": "Sin asignar aún",
+      "reunido": 0
+    },
+    {
+      "id": 102,
+      "vecino": "Ana Ruiz",
+      "categoria": "Daños a vía pública",
+      "descripcion": "Bache profundo frente al parque",
+      "ubicacion": "Av. Central #45",
+      "estado": "En curso",
+      "trabajador": "Pedro Sánchez (Vecino)",
+      "reunido": 300
+    }
+  ],
+  "mensajes": [
+    {
+      "id": 1,
+      "nombre": "Carlos López",
+      "correo": "carlos@gmail.com",
+      "motivo": "Consulta general",
+      "mensaje": "¿A qué hora empieza la jornada de limpieza del domingo?",
+      "respuesta": "¡Hola Carlos! Iniciamos a las 9:00 AM en la entrada principal del parque."
+    }
+  ]
+}

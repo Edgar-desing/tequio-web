@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO - Acceso</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™</h2>
+        </div>
+        <span style="color: #555; font-weight: bold;">Portal Comunitario</span>
+    </header>
+
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            
+            <section class="auth-box">
+                <h2 style="color: #00BCD4; margin-bottom: 0.5rem;">Iniciar Sesión</h2>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Ingresa con tu cuenta de Vecino o Administrador.</p>
+                <form class="simple-form" onsubmit="iniciarSesion(event)">
+                    <div class="form-group">
+                        <label>Correo Electrónico:</label>
+                        <input type="email" id="logCorreo" placeholder="ejemplo@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" id="logClave" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Entrar al Sitio</button>
+                </form>
+            </section>
+
+            <section class="auth-box register-box">
+                <h2 style="color: #E07A5F; margin-bottom: 0.5rem;">Crear Cuenta Nueva</h2>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Regístrate y entra directamente a la plataforma vecinal.</p>
+                <form id="formRegistro" class="simple-form" onsubmit="crearCuenta(event)">
+                    <div class="form-group">
+                        <label>Nombre Completo:</label>
+                        <input type="text" id="regNombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico / Gmail:</label>
+                        <input type="email" id="regCorreo" placeholder="tu@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Crear Contraseña:</label>
+                        <input type="password" id="regClave" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-orange btn-block">Crear Cuenta y Entrar</button>
+                </form>
+            </section>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Derechos Reservados</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

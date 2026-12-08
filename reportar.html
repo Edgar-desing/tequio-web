@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO - Reportar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="inicio.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™</h2>
+        </a>
+        <nav class="nav-menu">
+            <a href="inicio.html" class="nav-link">Inicio</a>
+            <a href="reportar.html" class="nav-link active">Reportar</a>
+            <a href="proyectos.html" class="nav-link">Proyectos</a>
+            <a href="cooperacion.html" class="nav-link">Cooperación Vecinal</a>
+            <a href="contacto.html" class="nav-link">Contacto</a>
+        </nav>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+
+    <div class="layout-container">
+        <main class="main-container">
+            <section class="form-section">
+                <h2>Realizar un Reporte Vecinal</h2>
+                <p style="color: #555; font-size: 0.95rem;">Tu reporte se enviará automáticamente a la sección de Cooperación Vecinal y al Administrador.</p>
+                <form id="formReporte" class="simple-form" onsubmit="guardarReporte(event)">
+                    <div class="form-group">
+                        <label>¿Quién realiza el reporte?</label>
+                        <input type="text" id="repNombre" placeholder="Tu nombre completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Qué quieres reportar?</label>
+                        <select id="repCategoria" required>
+                            <option value="" disabled selected>Selecciona una categoría...</option>
+                            <option value="Fallas eléctricas">⚡ Fallas eléctricas, cables sueltos, etc.</option>
+                            <option value="Animales">🐶 Animales (abandonados, enfermos o violentos)</option>
+                            <option value="Daños a vía pública">⚠️ Daños a vía pública (baches o coladeras abiertas)</option>
+                            <option value="Otros">☰ Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción detallada del problema:</label>
+                        <textarea id="repDescripcion" rows="4" placeholder="Explica brevemente la situación..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>¿En dónde ocurre el problema?</label>
+                        <input type="text" id="repUbicacion" placeholder="Calle, número, esquina o referencia" required>
+                    </div>
+                    <button type="submit" class="btn btn-orange btn-block">Enviar Reporte</button>
+                </form>
+            </section>
+        </main>
+
+        <aside class="sidebar-aside">
+            <div class="aside-card">
+                <h3 class="aside-title">⏰ Horarios de Atención</h3>
+                <p class="aside-desc">Módulo comunitario y atención telefónica:</p>
+                <ul class="schedule-list">
+                    <li><span class="day">Lunes a Viernes:</span><span class="time">8:00 AM - 6:00 PM</span></li>
+                    <li><span class="day">Sábados:</span><span class="time">9:00 AM - 2:00 PM</span></li>
+                    <li><span class="day">Domingos:</span><span class="time status-closed">Cerrado</span></li>
+                </ul>
+                <div class="aside-contact-box">
+                    <h4>📞 Contacto Directo</h4>
+                    <p class="contact-item">📍 Av. Principal #123</p>
+                    <p class="contact-item">✉️ contacto@tequio.org</p>
+                    <span class="contact-phone">📲 Tel: 55-1234-5678</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Derechos Reservados</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

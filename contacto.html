@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEQUIO - Contacto</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="cargarChatContacto()">
+
+    <header class="header">
+        <a href="inicio.html" class="logo">
+            <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
+            <h2>TEQUIO™</h2>
+        </a>
+        <nav class="nav-menu">
+            <a href="inicio.html" class="nav-link">Inicio</a>
+            <a href="reportar.html" class="nav-link">Reportar</a>
+            <a href="proyectos.html" class="nav-link">Proyectos</a>
+            <a href="cooperacion.html" class="nav-link">Cooperación Vecinal</a>
+            <a href="contacto.html" class="nav-link active">Contacto</a>
+        </nav>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+
+    <div class="layout-container">
+        <main class="main-container">
+            
+            <section class="form-section">
+                <h2>Envíanos tus Dudas o Sugerencias</h2>
+                <p style="color: #555; font-size: 0.95rem;">Tu mensaje llegará al Administrador y su respuesta aparecerá abajo en el chat.</p>
+                <form id="formContacto" class="simple-form" onsubmit="enviarContacto(event)">
+                    <div class="form-group">
+                        <label>Nombre completo:</label>
+                        <input type="text" id="conNombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico:</label>
+                        <input type="email" id="conCorreo" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Motivo de contacto:</label>
+                        <select id="conMotivo" required>
+                            <option value="" disabled selected>Selecciona un motivo...</option>
+                            <option value="Consulta general">Consulta general / Duda</option>
+                            <option value="Unirme como voluntario">Unirme como voluntario</option>
+                            <option value="Nueva propuesta vecinal">Nueva propuesta vecinal</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Escribe tu duda o mensaje:</label>
+                        <textarea id="conMensaje" rows="3" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Enviar Pregunta</button>
+                </form>
+            </section>
+
+            <section class="form-section" style="border-color: #00BCD4;">
+                <h2>💬 Chat de Respuestas del Administrador</h2>
+                <p style="color: #555; font-size: 0.9rem; margin-bottom: 1rem;">Consulta aquí las respuestas a tus preguntas enviadas:</p>
+                <div id="chatRespuestas" class="chat-box">
+                    <!-- Se llena automáticamente con las dudas y respuestas -->
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="sidebar-aside">
+            <div class="aside-card">
+                <h3 class="aside-title">⏰ Horarios de Atención</h3>
+                <p class="aside-desc">Módulo comunitario y atención telefónica:</p>
+                <ul class="schedule-list">
+                    <li><span class="day">Lunes a Viernes:</span><span class="time">8:00 AM - 6:00 PM</span></li>
+                    <li><span class="day">Sábados:</span><span class="time">9:00 AM - 2:00 PM</span></li>
+                    <li><span class="day">Domingos:</span><span class="time status-closed">Cerrado</span></li>
+                </ul>
+                <div class="aside-contact-box">
+                    <h4>📞 Contacto Directo</h4>
+                    <p class="contact-item">📍 Av. Principal #123</p>
+                    <p class="contact-item">✉️ contacto@tequio.org</p>
+                    <span class="contact-phone">📲 Tel: 55-1234-5678</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-text">Tequio 2026™ ┃ Derechos Reservados</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
