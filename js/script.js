@@ -1,28 +1,35 @@
 // =======================================================
-// 1. CARGAR DATOS INICIALES DESDE datos/datos.json
+// 1. CARGAR DATOS INICIALES (CON RESPALDO AUTOMÁTICO)
 // =======================================================
 
+var respaldoCuentas = [
+    { nombre: "Administrador General", correo: "admin@tequio.org", clave: "admin123", rol: "admin" },
+    { nombre: "Carlos López", correo: "carlos@gmail.com", clave: "123", rol: "vecino" }
+];
+
 function inicializarBaseDatos() {
-    // Si aún no hay datos cargados en el navegador, los leemos del archivo .json
-    if (!localStorage.getItem("bd_cuentas") || !localStorage.getItem("bd_reportes") || !localStorage.getItem("bd_mensajes")) {
-        fetch("datos/datos.json")
-            .then(function(respuesta) {
-                return respuesta.json();
-            })
-            .then(function(datos) {
-                if (!localStorage.getItem("bd_cuentas")) {
-                    localStorage.setItem("bd_cuentas", JSON.stringify(datos.cuentas));
-                }
-                if (!localStorage.getItem("bd_reportes")) {
-                    localStorage.setItem("bd_reportes", JSON.stringify(datos.reportes));
-                }
-                if (!localStorage.getItem("bd_mensajes")) {
-                    localStorage.setItem("bd_mensajes", JSON.stringify(datos.mensajes));
-                }
-                // Recargamos la vista actual una vez que se cargó el JSON
-                actualizarPantallaActual();
-            });
-    }
+    fetch("datos/datos.json")
+        .then(function(respuesta) {
+            if (!respuesta.ok) throw new Error("No se encontró datos.json");
+            return respuesta.json();
+        })
+        .then(function(datos) {
+            if (!localStorage.getItem("bd_cuentas") || JSON.parse(localStorage.getItem("bd_cuentas")).length === 0) {
+                localStorage.setItem("bd_cuentas", JSON.stringify(datos.cuentas));
+            }
+            if (!localStorage.getItem("bd_reportes")) {
+                localStorage.setItem("bd_reportes", JSON.stringify(datos.reportes));
+            }
+            if (!localStorage.getItem("bd_mensajes")) {
+                localStorage.setItem("bd_mensajes", JSON.stringify(datos.mensajes));
+            }
+            actualizarPantallaActual();
+        })
+        .catch(function() {
+            if (!localStorage.getItem("bd_cuentas") || JSON.parse(localStorage.getItem("bd_cuentas")).length === 0) {
+                localStorage.setItem("bd_cuentas", JSON.stringify(respaldoCuentas));
+            }
+        });
 }
 
 function actualizarPantallaActual() {
@@ -33,21 +40,20 @@ function actualizarPantallaActual() {
     if (document.getElementById("chatRespuestas")) cargarChatContacto();
 }
 
-// Ejecutamos la lectura del archivo datos.json al abrir cualquier página
 inicializarBaseDatos();
 
 
 // =======================================================
-// 2. CREAR CUENTA (ENTRA DIRECTO) E INICIAR SESIÓN
+// 2. CREAR CUENTA E INICIAR SESIÓN
 // =======================================================
 
 function crearCuenta(event) {
     event.preventDefault();
-    var nombre = document.getElementById("regNombre").value;
-    var correo = document.getElementById("regCorreo").value;
-    var clave = document.getElementById("regClave").value;
+    var nombre = document.getElementById("regNombre").value.trim();
+    var correo = document.getElementById("regCorreo").value.trim();
+    var clave = document.getElementById("regClave").value.trim();
 
-    var listaCuentas = JSON.parse(localStorage.getItem("bd_cuentas")) || [];
+    var listaCuentas = JSON.parse(localStorage.getItem("bd_cuentas")) || respaldoCuentas;
 
     var nuevaCuenta = {
         nombre: nombre,
@@ -66,14 +72,20 @@ function crearCuenta(event) {
 
 function iniciarSesion(event) {
     event.preventDefault();
-    var correo = document.getElementById("logCorreo").value;
-    var clave = document.getElementById("logClave").value;
+    var correo = document.getElementById("logCorreo").value.trim().toLowerCase();
+    var clave = document.getElementById("logClave").value.trim();
 
-    var listaCuentas = JSON.parse(localStorage.getItem("bd_cuentas")) || [];
+    var listaCuentas = JSON.parse(localStorage.getItem("bd_cuentas"));
+    
+    if (!listaCuentas || listaCuentas.length === 0) {
+        listaCuentas = respaldoCuentas;
+        localStorage.setItem("bd_cuentas", JSON.stringify(listaCuentas));
+    }
+
     var usuarioEncontrado = null;
 
     for (var i = 0; i < listaCuentas.length; i++) {
-        if (listaCuentas[i].correo === correo && listaCuentas[i].clave === clave) {
+        if (listaCuentas[i].correo.toLowerCase() === correo && listaCuentas[i].clave === clave) {
             usuarioEncontrado = listaCuentas[i];
             break;
         }
