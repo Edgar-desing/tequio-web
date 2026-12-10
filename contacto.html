@@ -13,14 +13,17 @@
             <img src="img/logo.jpg" alt="Logo Tequio" class="logo-img">
             <h2>TEQUIO™</h2>
         </a>
-        <nav class="nav-menu">
+        <nav id="navMenu" class="nav-menu">
             <a href="inicio.html" class="nav-link">Inicio</a>
             <a href="reportar.html" class="nav-link">Reportar</a>
             <a href="proyectos.html" class="nav-link">Proyectos</a>
             <a href="cooperacion.html" class="nav-link">Cooperación Vecinal</a>
             <a href="contacto.html" class="nav-link active">Contacto</a>
         </nav>
-        <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+        <div class="header-actions">
+            <button type="button" class="btn-logout" onclick="toggleMenu(this)">Ocultar</button>
+            <button type="button" class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
     </header>
 
     <div class="layout-container">
