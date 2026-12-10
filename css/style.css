@@ -19,6 +19,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
     background-color: #FFFFFF;
     padding: 1rem 2rem;
     border-bottom: 3px solid #81B29A;
@@ -52,6 +54,10 @@ body {
     flex-wrap: wrap;
 }
 
+.nav-menu.oculto {
+    display: none;
+}
+
 .nav-link {
     color: #111111;
     text-decoration: none;
@@ -66,7 +72,13 @@ body {
     background-color: #F8F9FA;
 }
 
-/* Botón discreto de Cerrar Sesión */
+/* Contenedor y Botones Discretos del Header */
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
 .btn-logout {
     background-color: transparent;
     color: #777777;
@@ -507,5 +519,8 @@ body {
 @media (max-width: 900px) {
     .layout-container, .cards-container, .features-container {
         flex-direction: column;
+    }
+    .header {
+        padding: 0.8rem 1rem;
     }
 }
